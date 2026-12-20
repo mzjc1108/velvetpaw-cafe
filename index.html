@@ -33,7 +33,7 @@ progress{accent-color:#ffb3da;width:100%;height:12px}
 #cash{color:#ffe399}#office a{color:#ffd0ef}
 @media(max-width:500px){footer button{padding:7px 5px;font-size:12px}article b{font-size:28px}article{gap:8px}#office{padding:28px 4vw}header{font-size:12px}h1{font-size:17px}}
 body,main{background:#19152b;color:#f9e6cb}
-main{width:min(100vw,max(420px,calc(125dvh - 330px)));display:flex;flex-direction:column;height:auto;min-height:0;padding:8px 0 24px;align-items:center;gap:10px}
+main{width:min(100vw,max(420px,calc(87dvh - 215px)));display:flex;flex-direction:column;height:auto;min-height:0;padding:8px 0 24px;align-items:center;gap:10px}
 header,footer,#order,#cup{position:static;transform:none}
 header,footer,#ticket{width:100%;display:flex;justify-content:space-between;align-items:center;padding:4px 10px;gap:4px}
 h1{font:700 clamp(14px,3vw,24px) monospace}
@@ -48,16 +48,16 @@ dialog{color:#382446}#office{background:#28213e}#office h2{font:700 30px monospa
 <main id="cafe">
 <header><h1>Velvetpaw / Night Shift</h1><span id="money"></span><button onclick="menu()">Menu</button></header>
 <div id="ticket"><span id="order"></span><button id="cup" onclick="clearCup()"></button></div>
-<canvas width="400" height="320" aria-label="Walk with WASD or arrows. Press E at a station or tap it."></canvas>
-<div id="hint">Tap a station or walk with WASD / arrows</div>
+<canvas width="400" height="458" aria-label="Walk with WASD or arrows. Press E at a station or tap it."></canvas>
+<div id="hint">Tap a table to help · WASD to walk · E to interact</div>
 <div id="status" aria-live="polite"></div>
 <footer><button onclick="shop('hat')">Wardrobe</button><button onclick="shop('room')">Interior</button><button id="action" onclick="use()">E · Use</button><button onclick="el('office').scrollIntoView()">Staff ↓</button></footer>
 <dialog id="panel"></dialog></main>
 <section id="office">
 <small>✦　VELVETPAW INC.　✦</small>
-<h2>The corner office</h2>
+<h2>Shift roster</h2>
 <div id="cash"></div>
-<p>Baristas take turns serving guests. The others handle takeaways. Pick up an ingredient to claim the current order. Each earns 2 coins per drink. The rest is yours.</p>
+<p>Luna runs table service solo. Each specialist takes over one step so the team can work in parallel. Wages cost 2 coins per table. You can help by tapping a table.</p>
 <div id="books"></div>
 <div id="team"></div>
 <p id="report" aria-live="polite">Your crew works while the game is open.</p>
@@ -71,65 +71,58 @@ let s,mix=[],locked=false
 function fresh(){return {crew:[],sales:0,orders:0,coins:6,n:0,bond:0,hat:1,owned:[0,1],room:[],bought:[],fed:-1,pet:-1,recipe:[0,2]}}
 try{s=JSON.parse(localStorage.velvetpaw1)}catch{}s={...fresh(),...s}
 const staff=[
- ['🧑🏻‍🍳','Luna','Rose latte',6,12,5],
- ['👩🏾‍🍳','Ivy','Moon matcha',25,9,6],
- ['👨🏽‍🍳','Theo','Dragon mocha',65,7,8],
- ['👩🏼‍🍳','Nova','Stardust chai',140,5,10]
+ ['👩🏻‍💼','Luna','Host · seat guests and take orders',6],
+ ['👩🏾‍🍳','Ivy','Barista · brew drinks',22],
+ ['🧑🏽‍💼','Theo','Server · deliver trays',46],
+ ['👩🏼‍🔧','Nova','Busser · clear tables',75]
 ]
-let ticks=[0,0,0,0],job=null
-function lead(){return s.crew[s.n%s.crew.length]}
-function work(){
- let i=lead()
- if(i===undefined||locked||mix.length){job=null;return}
- let [,name,,,seconds,price]=staff[i]
- if(!job||job.guest!==s.n||job.i!==i)job={guest:s.n,i,start:performance.now(),route:[[345,219],[211,247],...s.recipe.map(k=>[stations[k][0],137]),[211,247],[211,247]]}
- let part=(performance.now()-job.start)/1000/seconds*(job.route.length-1)
- let phase=Math.floor(part)
- if(part>=job.route.length-1){
- let sale=price+s.room.length+Math.min(5,Math.floor(s.bond/3))
- s.sales+=sale;s.orders++;s.coins+=sale-2
- put('report',name+' served '+friends[s.n%4]+' · +'+(sale-2)+' after wages')
- s.n++;s.recipe=Array.from({length:s.n>=4?3:2},()=>Math.floor(Math.random()*4))
- job=null;draw();say(name+' delivered · +'+(sale-2)+' coins');return
- }
- let message=phase===0?'Taking order':phase<=s.recipe.length?'Getting '+names[s.recipe[phase-1]]:phase===s.recipe.length+1?'Delivering':'Served'
- if(message!==job.message){job.message=message;say(name+' · '+message)}
- let [a,b]=job.route[phase],[u,v]=job.route[phase+1]
- job.x=a+(u-a)*(part-phase);job.y=b+(v-b)*(part-phase)
- job.item=phase>s.recipe.length?'☕':phase>1?foods[s.recipe[phase-2]]:''
-}
+const stages=['Seat','Brew','Serve','Clear','Dining']
+const tables=[56,152,248,344].map((x,i)=>({x,phase:i%3,guest:i,drink:i,wait:0}))
+const workers=staff.map((_,i)=>({x:48+i*98,y:324,task:null}))
 function office(){
- put('cash','🪙 '+s.coins+' available · '+s.orders+' staff orders')
- let wages=s.orders*2
- put('books',[['Sales',s.sales],['Wages',wages],['Net after wages',s.sales-wages]].map(([k,v])=>'<div>'+v+'<small>'+k+'</small></div>').join(''))
- put('team',staff.map(([icon,name,drink,cost,seconds,price],i)=>{
- let hired=s.crew.includes(i)
- return '<article><b>'+icon+'</b><div>'+name+'<small>'+drink+' · '+price+' 🪙 every '+seconds+'s</small>'+(hired?'<progress aria-label="'+name+' brewing" id="bar'+i+'" max="'+seconds+'" value="'+ticks[i]+'"></progress>':'')+'</div>'+(hired?'On shift':'<button onclick="hire('+i+')" '+(s.coins<cost?'disabled':'')+'>Hire · '+cost+' 🪙</button>')+'</article>'
- }).join(''))
+ put('cash',s.coins+' coins · '+s.orders+' staff orders')
+ put('books',[['Sales',s.sales],['Wages',s.orders*2],['After wages',s.sales-s.orders*2]].map(([k,v])=>'<div>'+v+'<small>'+k+'</small></div>').join(''))
+ put('team',staff.map(([icon,name,role,cost],i)=>'<article><b>'+icon+'</b><div>'+name+'<small>'+role+'</small></div>'+(s.crew.includes(i)?'On shift':'<button onclick="hire('+i+')" '+(s.coins<cost?'disabled':'')+'>Hire · '+cost+'</button>')+'</article>').join(''))
 }
 function hire(i){
  let cost=staff[i][3]
  if(s.crew.includes(i)||s.coins<cost)return
- s.coins-=cost;s.crew.push(i);ticks[i]=0
- put('report',staff[i][1]+' is brewing their first order!')
- draw()
+ s.coins-=cost;s.crew.push(i);draw();put('report',staff[i][1]+' joined the floor.')
 }
-setInterval(()=>{
- let changed=false
- for(let i of s.crew){
- let [,name,drink,,seconds,price]=staff[i]
- if(i===lead()&&!mix.length&&!locked){el('bar'+i).value=job?(performance.now()-job.start)/1000:0;continue}
- if(++ticks[i]>=seconds){
- ticks[i]=0;s.sales+=price;s.orders++;s.coins+=price-2;changed=true
- put('report',name+' sold a '+drink+' · +'+(price-2)+' after wages')
- }
- el('bar'+i).value=ticks[i]
- }
- if(changed){
+function finish(q,who){
+ if(q.phase===2){
+ let price=8+s.room.length+Math.min(5,Math.floor(s.bond/3))
+ if(who){s.sales+=price;s.orders++;price-=2}
+ s.coins+=price;q.phase=4;q.wait=7
+ put('report',who+' delivered table '+(tables.indexOf(q)+1)+' · +'+price)
  if(!locked)draw()
- else {office();localStorage.velvetpaw1=JSON.stringify(s)}
+ else {office();try{localStorage.velvetpaw1=JSON.stringify(s)}catch{}}
+ }else if(q.phase===3){q.phase=0;q.guest=(q.guest+1)%4;q.drink=Math.floor(Math.random()*4)}
+ else q.phase++
+ q.busy=false
+}
+function help(q){
+ if(q.busy||q.phase===4)return say(q.busy?'Staff are on it.':'Guests are eating.')
+ let stage=q.phase
+ finish(q,'')
+ say(['Order taken.','Drink ready.','Served · coins collected.','Table cleared.'][stage])
+}
+function work(dt){
+ for(let q of tables)if(q.phase===4&&(q.wait-=dt)<=0)q.phase=3
+ for(let i of s.crew){
+ let w=workers[i]
+ if(!w.task){
+ let q=tables.filter(q=>!q.busy&&q.phase<4&&(s.crew.includes(q.phase)?q.phase:i===s.crew[0])===i).sort((a,b)=>(tables.indexOf(a)+4-(w.next||0))%4-(tables.indexOf(b)+4-(w.next||0))%4)[0]
+ if(!q)continue
+ w.next=(tables.indexOf(q)+1)%4;q.busy=true;w.task=q;w.pause=0
+ let table=[q.x,367],bar=[stations[q.drink][0],135]
+ w.path=[[[365,282],table],[bar,[268,269]],[[268,269],table],[table,[35,275]]][q.phase]
  }
-},1000)
+ let [a,b]=w.path[0],dx=a-w.x,dy=b-w.y,d=Math.hypot(dx,dy)
+ if(d>2){let step=Math.min(d,dt*100);w.x+=dx/d*step;w.y+=dy/d*step}
+ else if((w.pause+=dt)>.85){w.pause=0;w.path.shift();if(!w.path.length){finish(w.task,staff[i][1]);w.task=null}}
+ }
+}
 function face(i,hat=''){
  let color=['#ffdcac','#fff0ed','#f9b8d5','#cb9b87','#d9bfff'][i]
  return '<g stroke="#4b2858" stroke-width="5" fill="'+color+'">'+[-1,1].map(d=>i===1?'<ellipse cx="'+d*39+'" cy="-65" rx="20" ry="48"/>':i===3?'<circle cx="'+d*58+'" cy="-42" r="29"/>':'<path d="M'+d*76+' 0 L'+d*70+' -82 L0 -39Z"/>').join('')+
@@ -149,7 +142,7 @@ function clearCup(){if(!locked){mix=[];draw();say('Collect the order at the back
 function add(i){
  if(locked)return
  if(mix.length===s.recipe.length)mix=[]
- job=null;mix.push(i);draw();say(mix.length===s.recipe.length?'Deliver at the bottom counter.':'Tap the cup to empty it')
+ mix.push(i);draw();say(mix.length===s.recipe.length?'Deliver at Serve.':'Tap the cup to empty it')
 }
 function sparkle(x){
  for(let i=0;i<18;i++){
@@ -194,16 +187,17 @@ function menu(done=false){
  modal(done?'Closing time ✦':'Velvetpaw Café','<p>'+s.n+' drinks served · '+s.coins+' coins</p><button onclick="el(\'panel\').close()">'+(done?'Open tomorrow':'Resume')+'</button><button onclick="restart()">Start over</button>')
 }
 function restart(){
- modal('Reset your café?','This clears your staff, earnings, hearts and purchases.<br><button onclick="job=null;s=fresh();put(&quot;report&quot;,&quot;New café opened!&quot;);clearCup();el(\'panel\').close()">Reset everything</button>')
+ modal('Reset your café?','This clears your staff, earnings, hearts and purchases.<br><button onclick="workers.forEach(w=>w.task=null);tables.forEach(q=>{q.busy=false;q.phase=0});s=fresh();put(&quot;report&quot;,&quot;New café opened!&quot;);clearCup();el(\'panel\').close()">Reset everything</button>')
 }
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
-const stations=[[74,96,'Berry'],[158,96,'Blue'],[242,96,'Honey'],[326,96,'Mint'],[200,277,'Serve'],[26,194,'Mochi']]
+const stations=[[74,96,'Berry'],[158,96,'Blue'],[242,96,'Honey'],[326,96,'Mint'],[200,277,'Serve'],[26,194,'Mochi'],...tables.map((q,i)=>[q.x,383,'T'+(i+1)])]
 let x=200,y=192,keys={},dest=null,last=0,dir=1,walking=false
 function nearest(){return stations.findIndex(([a,b])=>Math.hypot(x-a,y-b)<48)}
 function use(i=nearest()){
  if(locked||el('panel').open)return
  if(i<0)return say('Walk closer to a counter.')
- if(i===5)shop('pet')
+ if(i>=6)help(tables[i-6])
+ else if(i===5)shop('pet')
  else if(i===4)serve()
  else add(i)
 }
@@ -218,9 +212,9 @@ onkeydown=e=>{
 onkeyup=e=>delete keys[e.key.toLowerCase()]
 onblur=()=>{keys={};dest=null}
 canvas.onpointerdown=e=>{
- let r=canvas.getBoundingClientRect(),a=(e.clientX-r.left)*400/r.width,b=(e.clientY-r.top)*320/r.height
- let i=stations.findIndex(([u,v],j)=>Math.abs(a-u)<(j===4?66:40)&&(j<4?b<123:j===4?b>248:Math.abs(b-v)<40))
- dest=i<0?[clip(a,58,350),clip(b,126,244),i]:[clip(stations[i][0],58,350),clip(stations[i][1],126,244),i]
+ let r=canvas.getBoundingClientRect(),a=(e.clientX-r.left)*400/r.width,b=(e.clientY-r.top)*458/r.height
+ let i=b>340?6+clip(Math.floor((a-8)/96),0,3):stations.slice(0,6).findIndex(([u,v],j)=>Math.abs(a-u)<(j===4?66:40)&&(j<4?b<123:j===4?b>248:Math.abs(b-v)<40))
+ dest=i<0?[clip(a,42,358),clip(b,126,355),i]:[clip(stations[i][0],42,358),clip(stations[i][1],126,355),i]
 }
 const clip=(v,a,b)=>Math.min(b,Math.max(a,v))
 function move(dt){
@@ -231,7 +225,7 @@ function move(dt){
  walking=d>0
  if(dx)dir=Math.sign(dx)
  if(dest&&d<=step){let [a,b,i]=dest;x=a;y=b;dest=null;if(i>=0)use(i)}
- else if(d){x=clip(x+dx/d*step,58,350);y=clip(y+dy/d*step,126,244)}
+ else if(d){x=clip(x+dx/d*step,42,358);y=clip(y+dy/d*step,126,355)}
 }
 const dark='#221b39',cream='#ffe5bb'
 function rect(a,b,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(a),Math.round(b),w,h)}
@@ -242,10 +236,10 @@ function counter(a,b,w){
  rect(a+1,b+1,w-2,14,'#cb806f');rect(a+1,b+1,w-2,3,cream)
 }
 function frame(now){
- work();move(Math.min(.05,(now-last)/1000));last=now
+ work(Math.min(.1,(now-last)/1000));move(Math.min(.05,(now-last)/1000));last=now
  let t=now/180,n=nearest()
- rect(0,0,400,320,dark)
- for(let j=0;j<13;j++)for(let i=0;i<20;i++)rect(i*20,60+j*20,20,20,(i+j)%2?'#574572':'#50406a')
+ rect(0,0,400,458,dark)
+ for(let j=0;j<20;j++)for(let i=0;i<20;i++)rect(i*20,60+j*20,20,20,(i+j)%2?'#574572':'#50406a')
  for(let i=0;i<4;i++){
  let a=stations[i][0]
  rect(a-37,4,74,67,'#89609a');rect(a-34,7,68,60,'#513680')
@@ -265,17 +259,29 @@ function frame(now){
  for(let i=0;i<4;i++)label(foods[i],stations[i][0],82,20)
  label('🐈',26,195,28);label(hats[s.hat],24,173,14)
  label(['🐱','🐰','🦊','🐻'][s.n%4],200,317,26)
- for(let i=0;i<4;i++)label(s.crew.includes(i)&&job?.i!==i?staff[i][0]:'🪴',377,135+i*42,21)
+ for(let i=0;i<4;i++)label('🪴',377,135+i*42,21)
  s.room.forEach(i=>label(rooms[i],23+i*72,286,19))
- stations.forEach(([a,b,name],i)=>{
+ stations.slice(0,6).forEach(([a,b,name],i)=>{
  let active=i===n||dest?.[2]===i,z=i===5?b+15:b
  rect(a-23,z-9,46,14,active?cream:dark);label(name,a,z+2,10,active?dark:cream)
  })
- if(job){
- let {x:u,y:v,i,item}=job
- rect(u-13,v-4,26,5,dark);rect(u-8,v-18,16,14,'#77d9c1')
- label(staff[i][0],u,v-13,23);label(item,u+14,v-8,13)
- rect(u-16,v-46,32,11,dark);label(staff[i][1],u,v-38,8,'#9df5dd')
+ for(let [i,q] of tables.entries()){
+ let u=q.x
+ rect(u-41,370,82,84,'#382444');rect(u-39,372,78,80,'#76466a')
+ for(let d of [-1,1]){rect(u+30*d-7,394,14,24,dark);rect(u+30*d-5,396,10,18,'#ce7596')}
+ rect(u-26,385,52,45,dark);rect(u-24,386,48,38,'#ab605d');rect(u-24,386,48,32,'#edaa80')
+ rect(u-6,386,12,32,'#ffdfae')
+ if(q.phase!==0&&q.phase!==3)label(['🐼','🐰','🦊','🐻'][q.guest],u-29,402,18)
+ label(['🌷',foods[q.drink],'🍹','🍽️','🥧'][q.phase],u,410,16)
+ rect(u-36,432,72,16,n===6+i?cream:dark)
+ label((i+1)+' '+stages[q.phase],u,444,10,n===6+i?dark:cream)
+ }
+ for(let i of s.crew){
+ let w=workers[i],u=w.x,v=w.y
+ rect(u-10,v-4,20,5,dark);rect(u-7,v-16,14,13,['#ff9c99','#80dac7','#ffc577','#a3afff'][i])
+ label(staff[i][0],u,v-12,19)
+ if(w.task)label(['📋','☕','🍹','🧽'][w.task.phase],u+13,v-9,12)
+ rect(u-15,v-42,30,10,dark);label(staff[i][1],u,v-34,8,cream)
  }
  let a=Math.round(x),b=Math.round(y),stride=walking?Math.round(3*Math.sin(t*3)):0
  rect(a-13,b-4,26,5,'#342442')
