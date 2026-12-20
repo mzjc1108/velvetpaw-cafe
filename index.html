@@ -1,300 +1,211 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Velvetpaw Café</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Moonfruit Market</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#331b53;color:#482657;font: bold 18px 'Avenir Next',system-ui;display:grid;place-items:center;min-height:100dvh;overflow-x:hidden}
-main{width:min(100vw,150dvh);height:max(590px,100dvh);position:relative;background:linear-gradient(#673e96,#efa6e0);overflow:hidden;isolation:isolate}
-svg{width:100%;height:100%;position:absolute;inset:0;z-index:-1}
-button{font:inherit;color:inherit;background:#fff2db;border:2px solid #60396f;border-radius:24px;padding:9px 16px;box-shadow:0 4px #50285f;cursor:pointer;transition:.18s}
-button:hover{transform:translateY(-4px);background:#ffdaf2}button:active{transform:translateY(3px)}button:disabled{opacity:.55;cursor:default}
-header,footer,#row{display:flex;align-items:center;justify-content:center;gap:9px}header{justify-content:space-between;padding:14px;color:white;text-shadow:0 2px #602d76}
-h1{font:italic bold clamp(20px,4vw,46px) Georgia;margin:0;color:#fff1d5}
-#order,#msg,#brew,#goal{position:absolute;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
-#order{top:18%;background:#fff8eb;border-radius:28px;padding:10px 23px;box-shadow:0 5px #713c82;font-size:clamp(16px,2.5vw,25px)}
-#order:after{content:'';position:absolute;bottom:-13px;left:44%;border:9px solid transparent;border-top-color:#fff8eb}
-#brew{top:57%;width:100%}#cup{font-size:clamp(24px,4vh,38px);display:inline-block;filter:drop-shadow(0 0 9px #ffdc89)}
-#msg{top:69%;color:#fff1cc;font-size:clamp(13px,2vw,19px)}
-#row{position:absolute;top:75%;width:100%}footer{position:absolute;bottom:3%;width:100%}
-footer button,#cast{background:#e2c1ff}#goal{top:10%;color:#ffe5fc;font-size:14px}
-dialog{border:4px solid #a273c5;border-radius:34px;background:#fff2ed;color:inherit;text-align:center;width:min(92vw,460px);padding:24px}
-dialog::backdrop{background:#26114199}dialog button{margin:7px}h2{font:italic bold 32px Georgia;margin:8px}
-.float{animation:bob 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes bob{50%{transform:translateY(-6px)}}
-@keyframes pop{from{transform:translateY(10px) scale(.65)}to{transform:translateY(-100px) scale(1.5);opacity:0}}
-.spark{position:absolute;pointer-events:none;animation:pop 1s forwards;color:#fff9a4;font-size:28px}
-@media(max-width:650px),(max-height:570px){button{padding:8px;font-size:14px}header{padding:7px;font-size:14px}footer,#row{gap:4px}#cup{font-size:22px;padding:5px}#order{padding:7px 14px}}
-html{scroll-behavior:smooth}
-#office{background:linear-gradient(#542d72,#321848);color:#fff0fc;min-height:100svh;width:min(100vw,150dvh);padding:6vh max(5%,calc((100% - 760px)/2));text-align:center}
-#office h2{color:#ffe2ad;font-size:clamp(32px,6vw,56px)}
-#office p,small{font:500 16px/1.55 system-ui;color:#ebceff}
-#books{display:flex;justify-content:space-around;margin:30px auto;color:#ffdf99;font-size:24px}
-small{display:block;font-size:14px}
-article{display:flex;gap:14px;align-items:center;text-align:left;border-top:1px solid #ac83c4;padding:20px 0}
-article div{flex:1}article b{font-size:38px}article button{background:#ffcae9}
-progress{accent-color:#ffb3da;width:100%;height:12px}
-#cash{color:#ffe399}#office a{color:#ffd0ef}
-@media(max-width:500px){footer button{padding:7px 5px;font-size:12px}article b{font-size:28px}article{gap:8px}#office{padding:28px 4vw}header{font-size:12px}h1{font-size:17px}}
-body,main{background:#19152b;color:#f9e6cb}
-main{width:min(100vw,max(420px,calc(87dvh - 215px)));display:flex;flex-direction:column;height:auto;min-height:0;padding:8px 0 24px;align-items:center;gap:10px}
-header,footer,#order,#cup{position:static;transform:none}
-header,footer,#ticket{width:100%;display:flex;justify-content:space-between;align-items:center;padding:4px 10px;gap:4px}
-h1{font:700 clamp(14px,3vw,24px) monospace}
-button,footer button,#cup{background:#423858;color:#fff1d7;border:1px solid #77658a;box-shadow:none;border-radius:7px;font:600 clamp(12px,2vw,16px) system-ui;padding:8px}
-button:hover,footer button:hover,#action,#office button{background:#ffbb86;color:#271934;transform:none}
-#order{transform:none;background:none;box-shadow:none;padding:0;font:600 clamp(13px,2vw,18px) system-ui}
-#order:after{display:none}#cup{filter:none}
-canvas{width:100%;image-rendering:pixelated;cursor:crosshair;touch-action:manipulation}
-#hint,#status{font:14px system-ui;text-align:center}#status{color:#ffbd88;min-height:19px}
-dialog{color:#382446}#office{background:#28213e}#office h2{font:700 30px monospace}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#604390,#211943);color:#fff4d6;font:700 16px system-ui;min-height:100dvh;display:grid;place-items:center}
+main{width:min(100%,105dvh);padding:8px}header,footer{display:flex;align-items:center;justify-content:space-between;gap:6px}
+h1{font:italic 900 clamp(17px,3.6vw,34px) Georgia;margin:0;letter-spacing:-.6px}
+button{border:0;border-radius:18px;background:#ffda86;color:#382452;font:800 14px system-ui;padding:9px 13px;box-shadow:0 3px #9c5895;cursor:pointer}button:hover{background:white}button:disabled{opacity:.55;cursor:default}
+canvas{display:block;width:100%;touch-action:none;cursor:crosshair}#hint{text-align:center;font-size:clamp(12px,2vw,16px);margin:4px 0 10px;color:#ffe9aa}
+footer{font-size:13px;color:#e1ceff}dialog{width:min(94vw,410px);border:3px solid #9873cf;background:#302453;color:#fff3d6;border-radius:24px;text-align:center}dialog::backdrop{background:#13092799}dialog button{margin:6px}small{display:block;margin:6px;color:#e1ceff}h2{font:italic bold 28px Georgia;margin:6px}#cash{color:#ffda86;margin-left:auto}
 </style>
-<main id="cafe">
-<header><h1>Velvetpaw / Night Shift</h1><span id="money"></span><button onclick="menu()">Menu</button></header>
-<div id="ticket"><span id="order"></span><button id="cup" onclick="clearCup()"></button></div>
-<canvas width="400" height="458" aria-label="Walk with WASD or arrows. Press E at a station or tap it."></canvas>
-<div id="hint">Tap a table to help · WASD to walk · E to interact</div>
-<div id="status" aria-live="polite"></div>
-<footer><button onclick="shop('hat')">Wardrobe</button><button onclick="shop('room')">Interior</button><button id="action" onclick="use()">E · Use</button><button onclick="el('office').scrollIntoView()">Staff ↓</button></footer>
-<dialog id="panel"></dialog></main>
-<section id="office">
-<small>✦　VELVETPAW INC.　✦</small>
-<h2>Shift roster</h2>
-<div id="cash"></div>
-<p>Luna runs table service solo. Each specialist takes over one step so the team can work in parallel. Wages cost 2 coins per table. You can help by tapping a table.</p>
-<div id="books"></div>
-<div id="team"></div>
-<p id="report" aria-live="polite">Your crew works while the game is open.</p>
-<a href="#cafe">↑ Back to the café</a>
-</section>
+<main><header><h1>Moonfruit Market</h1><span id="cash"></span><button onclick="store()">Upgrades</button></header>
+<canvas width="1520" height="1360" aria-label="Walk with arrows or WASD, or drag to move. Stand by crops, matching stalls and checkout to work."></canvas>
+<div id="hint"></div><footer><span id="bag"></span><span>WASD · arrows · drag</span><button onclick="menu()">Menu</button></footer></main><dialog id="box"></dialog>
 <script>
-const el=id=>document.getElementById(id), put=(id,s)=>el(id).innerHTML=s
-const foods=['🍓','🫐','🍯','🌿'],names=['Berry','Blue','Honey','Mint'],friends=['Pip','Clover','Peaches','Biscuit']
-const hats=['','🎀','👑','🎩','🌸','🪄'],rooms=['🪴','🌷','🕯️','🔮','🪷']
-let s,mix=[],locked=false
-function fresh(){return {crew:[],sales:0,orders:0,coins:6,n:0,bond:0,hat:1,owned:[0,1],room:[],bought:[],fed:-1,pet:-1,recipe:[0,2]}}
-try{s=JSON.parse(localStorage.velvetpaw1)}catch{}s={...fresh(),...s}
-const staff=[
- ['👩🏻‍💼','Luna','Host · seat guests and take orders',6],
- ['👩🏾‍🍳','Ivy','Barista · brew drinks',22],
- ['🧑🏽‍💼','Theo','Server · deliver trays',46],
- ['👩🏼‍🔧','Nova','Busser · clear tables',75]
-]
-const stages=['Seat','Brew','Serve','Clear','Dining']
-const tables=[56,152,248,344].map((x,i)=>({x,phase:i%3,guest:i,drink:i,wait:0}))
-const workers=staff.map((_,i)=>({x:48+i*98,y:324,task:null}))
-function office(){
- put('cash',s.coins+' coins · '+s.orders+' staff orders')
- put('books',[['Sales',s.sales],['Wages',s.orders*2],['After wages',s.sales-s.orders*2]].map(([k,v])=>'<div>'+v+'<small>'+k+'</small></div>').join(''))
- put('team',staff.map(([icon,name,role,cost],i)=>'<article><b>'+icon+'</b><div>'+name+'<small>'+role+'</small></div>'+(s.crew.includes(i)?'On shift':'<button onclick="hire('+i+')" '+(s.coins<cost?'disabled':'')+'>Hire · '+cost+'</button>')+'</article>').join(''))
+const $=id=>document.getElementById(id),canvas=document.querySelector('canvas'),g=canvas.getContext('2d'),panel=$('box')
+g.scale(2,2)
+const cream='#fff2cc',ink='#372451',gold='#ffdb75',colors=['#ff668a','#ffae43','#9779fa'],fruit=['Berry','Peach','Plum'],key='moonfruitMarket1'
+const fresh=()=>({coins:0,sold:0,open:1,capacity:5,farmer:false,clerk:false,stock:[0,0,0],pack:[]})
+let s=fresh()
+try{s={...s,...JSON.parse(localStorage.getItem(key))}}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
+let player,customers,crops,keys={},target,t=0,delay=0,arrival=0,pops=[],farmer,toast='',until=0
+const row=i=>169+i*172
+function actor(x,y){return {x,y,step:0}}
+function reset(){
+ player=actor(251,311);farmer={...actor(178,525),i:0,loaded:false}
+ crops=[5,5,5];customers=[];pops=[];target=null;arrival=delay=until=0
 }
-function hire(i){
- let cost=staff[i][3]
- if(s.crew.includes(i)||s.coins<cost)return
- s.coins-=cost;s.crew.push(i);draw();put('report',staff[i][1]+' joined the floor.')
+reset()
+function pop(x,y,msg){pops.push({x,y,msg,start:t})}
+function notice(msg){toast=msg;until=t+1.6}
+function walk(p,x,y,d){
+ let a=x-p.x,b=y-p.y,l=Math.hypot(a,b),k=Math.min(l,d)
+ if(l){p.x+=a*k/l;p.y+=b*k/l;p.step+=k*.13}
+ return l<=d
 }
-function finish(q,who){
- if(q.phase===2){
- let price=8+s.room.length+Math.min(5,Math.floor(s.bond/3))
- if(who){s.sales+=price;s.orders++;price-=2}
- s.coins+=price;q.phase=4;q.wait=7
- put('report',who+' delivered table '+(tables.indexOf(q)+1)+' · +'+price)
- if(!locked)draw()
- else {office();try{localStorage.velvetpaw1=JSON.stringify(s)}catch{}}
- }else if(q.phase===3){q.phase=0;q.guest=(q.guest+1)%4;q.drink=Math.floor(Math.random()*4)}
- else q.phase++
- q.busy=false
+function store(){
+ panel.innerHTML='<h2>Grow your market</h2><p>'+s.coins+' coins</p>'
+ let options=[
+ ['Open '+fruit[s.open]+' stall',[0,15,45][s.open],()=>s.open++,'New crops and higher prices'],
+ ['Bigger basket',20,()=>s.capacity+=3,'Carry three more fruits'],
+ ['Hire Fern',35,()=>s.farmer=true,'Harvests and restocks stalls'],
+ ['Hire Pip',55,()=>s.clerk=true,'Runs the checkout for you']]
+ options.forEach(([name,cost,apply,desc],i)=>{
+ if([s.open===3,s.capacity>=14,s.farmer,s.clerk][i])return
+ let b=document.createElement('button');b.textContent=name+' · '+cost;b.disabled=s.coins<cost
+ b.onclick=()=>{if(s.coins>=cost){s.coins-=cost;apply();save();panel.close();notice(name)}}
+ panel.append(b);let sub=document.createElement('small');sub.textContent=desc;panel.append(sub)
+ })
+ if(!panel.querySelector('button'))panel.innerHTML+='<p>All stalls and staff unlocked!</p>'
+ panel.insertAdjacentHTML('beforeend','<p><button onclick="panel.close()">Resume</button></p>')
+ panel.showModal()
 }
-function help(q){
- if(q.busy||q.phase===4)return say(q.busy?'Staff are on it.':'Guests are eating.')
- let stage=q.phase
- finish(q,'')
- say(['Order taken.','Drink ready.','Served · coins collected.','Table cleared.'][stage])
+function menu(){
+ panel.innerHTML='<h2>Moonfruit Market</h2><p>Stand beside a fruit bed to harvest. Carry fruit to its matching striped stall. Stand at the till to collect payment.</p><p>'+s.sold+' sales · '+s.open+' of 3 stalls</p><button onclick="panel.close()">Resume</button><button onclick="restart()">Start over</button>'
+ panel.showModal()
 }
-function work(dt){
- for(let q of tables)if(q.phase===4&&(q.wait-=dt)<=0)q.phase=3
- for(let i of s.crew){
- let w=workers[i]
- if(!w.task){
- let q=tables.filter(q=>!q.busy&&q.phase<4&&(s.crew.includes(q.phase)?q.phase:s.crew[0])===i).sort((a,b)=>(tables.indexOf(a)+4-(w.next||0))%4-(tables.indexOf(b)+4-(w.next||0))%4)[0]
- if(!q)continue
- w.next=(tables.indexOf(q)+1)%4;q.busy=true;w.task=q;w.pause=0
- let table=[q.x,367],bar=[stations[q.drink][0],135]
- w.path=[[[365,282],table],[bar,[268,269]],[[268,269],table],[table,[35,275]]][q.phase]
- }
- let [a,b]=w.path[0],dx=a-w.x,dy=b-w.y,d=Math.hypot(dx,dy)
- if(d>2){let step=Math.min(d,dt*100);w.x+=dx/d*step;w.y+=dy/d*step}
- else if((w.pause+=dt)>.85){w.pause=0;w.path.shift();if(!w.path.length){finish(w.task,staff[i][1]);w.task=null}}
- }
-}
-function face(i,hat=''){
- let color=['#ffdcac','#fff0ed','#f9b8d5','#cb9b87','#d9bfff'][i]
- return '<g stroke="#4b2858" stroke-width="5" fill="'+color+'">'+[-1,1].map(d=>i===1?'<ellipse cx="'+d*39+'" cy="-65" rx="20" ry="48"/>':i===3?'<circle cx="'+d*58+'" cy="-42" r="29"/>':'<path d="M'+d*76+' 0 L'+d*70+' -82 L0 -39Z"/>').join('')+
- '<ellipse cy="4" rx="84" ry="67"/><path d="M-14 20q7 12 14 0q7 12 14 0" fill="none" stroke-linecap="round"/></g>'+
- [-1,1].map(d=>'<ellipse cx="'+d*51+'" cy="17" rx="15" ry="8" fill="#fa87aa"/><ellipse cx="'+d*32+'" cy="-2" rx="10" ry="14" fill="#442450"/><circle cx="'+(d*32-3)+'" cy="-7" r="4" fill="white"/><ellipse cx="'+d*49+'" cy="59" rx="20" ry="13" fill="'+color+'" stroke="#4b2858" stroke-width="4"/>').join('')+
- '<text text-anchor="middle" y="-43" font-size="65">'+hat+'</text>'
-}
-function draw(){
- office()
- try{localStorage.velvetpaw1=JSON.stringify(s)}catch{}
- put('money',s.coins+' coins')
- put('order','Day '+(1+Math.floor(s.n/6))+' / '+friends[s.n%4]+'　'+s.recipe.map(i=>foods[i]).join(' + '))
- put('cup',mix.length?mix.map(i=>foods[i]).join('')+' ×':'Empty cup')
-}
-function say(t){el('status').textContent=t}
-function clearCup(){if(!locked){mix=[];draw();say('Collect the order at the back counter.')}}
-function add(i){
- if(locked)return
- if(mix.length===s.recipe.length)mix=[]
- mix.push(i);draw();say(mix.length===s.recipe.length?'Deliver at Serve.':'Tap the cup to empty it')
-}
-function sparkle(x){
- for(let i=0;i<18;i++){
- let a=document.createElement('span');a.className='spark';a.textContent=i%2?'✦':'♡';a.style.left=x-14+Math.random()*27+'%';a.style.top=42+Math.random()*21+'%';el('cup').parentNode.append(a);setTimeout(()=>a.remove(),1050)
- }
-}
-function serve(){
- if(locked)return
- if([...mix].sort().join()!=[...s.recipe].sort().join()){mix=[];draw();say('Wrong mix. Try again.');return}
- locked=true;let tip=4+Math.min(5,Math.floor(s.bond/3))+s.room.length
- sparkle(50);put('order','Order complete');put('cup','🍹');say('+'+tip+' coins　✦　Thank you!')
- setTimeout(()=>{
- s.coins+=tip;s.n++;mix=[];locked=false
- s.recipe=Array.from({length:s.n>=4?3:2},()=>Math.floor(Math.random()*4))
- draw();say('Pick up the ingredients at the back counter.')
- if(s.n%6===0)menu(true)
- },950)
-}
-function modal(title,body){
- put('panel','<h2>'+title+'</h2>'+body+'<p><button onclick="el(\'panel\').close()">Back to café</button></p>')
- el('panel').showModal()
-}
-function shop(k){
- if(locked)return
- if(k==='pet')return modal('Mochi ♡ '+s.bond,'<svg style="position:static;width:160px;height:150px" viewBox="-110 -115 220 200">'+face(4,hats[s.hat])+'</svg><br>'+['pet','fed'].map((a,i)=>'<button '+(s[a]===s.n?'disabled':'')+' onclick="care(\''+a+'\')">'+(i?'Give milk 🥛':'Pet ♡')+'</button>').join('')+'<p>Every 3 hearts earns an extra coin per drink, up to 5. Care again after serving.</p>')
- let hat=k==='hat',list=hat?hats:rooms
- modal(hat?'Mochi’s wardrobe':'Enchanted counter','🪙 '+s.coins+'<p>'+(hat?'Choose a look':'Each decoration adds 1 coin per drink')+'</p>'+list.map((f,i)=>{
- let own=(hat?s.owned:s.bought).includes(i),on=hat?s.hat===i:s.room.includes(i),cost=5+i*3
- return '<button '+(!own&&cost>s.coins?'disabled':'')+' onclick="buy(\''+k+'\','+i+')">'+(f||'Bare')+' '+(on?'✓':own?'Wear'.replace('Wear',hat?'Wear':'Place'):cost+' 🪙')+'</button>'
- }).join(''))
-}
-function care(a){if(s[a]===s.n)return;s[a]=s.n;s.bond++;draw();shop('pet');sparkle(80)}
-function buy(k,i){
- let hat=k==='hat',list=hat?s.owned:s.bought,cost=5+i*3
- if(!list.includes(i)){if(cost>s.coins)return;s.coins-=cost;list.push(i)}
- if(hat)s.hat=i
- else s.room=s.room.includes(i)?s.room.filter(j=>j!==i):[...s.room,i]
- draw();el('panel').close();sparkle(hat?80:50)
-}
-function menu(done=false){
- if(locked)return
- modal(done?'Closing time ✦':'Velvetpaw Café','<p>'+s.n+' drinks served · '+s.coins+' coins</p><button onclick="el(\'panel\').close()">'+(done?'Open tomorrow':'Resume')+'</button><button onclick="restart()">Start over</button>')
-}
-function restart(){
- modal('Reset your café?','This clears your staff, earnings, hearts and purchases.<br><button onclick="workers.forEach(w=>w.task=null);tables.forEach(q=>{q.busy=false;q.phase=0});s=fresh();put(&quot;report&quot;,&quot;New café opened!&quot;);clearCup();el(\'panel\').close()">Reset everything</button>')
-}
-const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
-const stations=[[74,96,'Berry'],[158,96,'Blue'],[242,96,'Honey'],[326,96,'Mint'],[200,277,'Serve'],[26,194,'Mochi'],...tables.map((q,i)=>[q.x,383,'T'+(i+1)])]
-let x=200,y=192,keys={},dest=null,last=0,dir=1,walking=false
-function nearest(){return stations.findIndex(([a,b])=>Math.hypot(x-a,y-b)<48)}
-function use(i=nearest()){
- if(locked||el('panel').open)return
- if(i<0)return say('Walk closer to a counter.')
- if(i>=6)help(tables[i-6])
- else if(i===5)shop('pet')
- else if(i===4)serve()
- else add(i)
-}
+function restart(){panel.innerHTML='<p>Erase this market and start fresh?</p><button onclick="panel.close()">Cancel</button><button onclick="s=fresh();reset();save();panel.close()">Reset market</button>'}
 onkeydown=e=>{
- if(el('panel').open)return
+ if(panel.open)return
  let k=e.key.toLowerCase()
- if(k==='e'&&!e.repeat){dest=null;use()}
  if(['w','a','s','d','arrowleft','arrowright','arrowup','arrowdown'].includes(k)){
- e.preventDefault();keys[k]=true;dest=null
+ e.preventDefault();keys[k]=1;target=null
  }
 }
 onkeyup=e=>delete keys[e.key.toLowerCase()]
-onblur=()=>{keys={};dest=null}
-canvas.onpointerdown=e=>{
- let r=canvas.getBoundingClientRect(),a=(e.clientX-r.left)*400/r.width,b=(e.clientY-r.top)*458/r.height
- let i=b>340?6+clip(Math.floor((a-8)/96),0,3):stations.slice(0,6).findIndex(([u,v],j)=>Math.abs(a-u)<(j===4?66:40)&&(j<4?b<123:j===4?b>248:Math.abs(b-v)<40))
- dest=i<0?[clip(a,42,358),clip(b,126,355),i]:[clip(stations[i][0],42,358),clip(stations[i][1],126,355),i]
+onblur=()=>{keys={};target=null}
+function point(e){
+ let b=canvas.getBoundingClientRect()
+ target=[(e.clientX-b.left)*760/b.width,(e.clientY-b.top)*680/b.height]
 }
-const clip=(v,a,b)=>Math.min(b,Math.max(a,v))
-function move(dt){
- if(el('panel').open){keys={};dest=null;return}
- let dx=+(keys.d||keys.arrowright||0)-(keys.a||keys.arrowleft||0),dy=+(keys.s||keys.arrowdown||0)-(keys.w||keys.arrowup||0)
- if(dest){dx=dest[0]-x;dy=dest[1]-y}
- let d=Math.hypot(dx,dy),step=145*dt
- walking=d>0
- if(dx)dir=Math.sign(dx)
- if(dest&&d<=step){let [a,b,i]=dest;x=a;y=b;dest=null;if(i>=0)use(i)}
- else if(d){x=clip(x+dx/d*step,42,358);y=clip(y+dy/d*step,126,355)}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);point(e)}
+canvas.onpointermove=e=>{if(e.buttons)point(e)}
+const near=(x,y,r=80)=>Math.hypot(x-player.x,y-player.y)<r
+function update(dt){
+ t+=dt;delay-=dt;arrival-=dt
+ let dx=(keys.d||keys.arrowright||0)-(keys.a||keys.arrowleft||0),dy=(keys.s||keys.arrowdown||0)-(keys.w||keys.arrowup||0)
+ if(dx||dy)walk(player,player.x+dx*500,player.y+dy*500,dt*280)
+ else if(target&&walk(player,...target,dt*300))target=null
+ player.x=Math.min(690,Math.max(62,player.x));player.y=Math.min(619,Math.max(102,player.y))
+ let tip=s.pack.length?'Bring your fruit to the striped stall':'Walk to the berry bed on the left'
+ if(s.stock.some(Boolean)||customers.some(c=>c.has))tip='Stand by the till on the right to get paid'
+ if(s.sold&&s.open===1&&s.coins>=15)tip='Open Upgrades to plant peaches'
+ if(s.open>1)tip='Keep stalls full and check out shoppers'
+ for(let i=0;i<s.open;i++){
+ let y=row(i)
+ crops[i]=Math.min(6,crops[i]+dt*.82)
+ if(near(105,y,92)&&s.stock[i]+s.pack.filter(k=>k===i).length<14){
+ tip=s.pack.length>=s.capacity?'Basket full · head to the striped stalls':'Harvesting '+fruit[i]
+ if(delay<=0&&crops[i]>=1&&s.pack.length<s.capacity){
+ s.pack.push(i);crops[i]--;delay=.23;pop(106,y-52,'+1');save()
+ }
+ }
+ if(near(359,y,89)){
+ let idx=s.pack.indexOf(i)
+ if(idx>=0&&delay<=0&&s.stock[i]<14){
+ s.pack.splice(idx,1);s.stock[i]++;delay=.16;pop(360,y-60,'+1');save()
+ }
+ tip=s.stock[i]>=14?'Stall full · visit the till':idx>=0?'Restocking':s.stock[i]?'Head to the till →':'Bring '+fruit[i]+' here'
+ }
+ }
+ if(arrival<=0&&customers.length<5){
+ let i=s.sold===0?0:Math.floor(Math.random()*s.open)
+ customers.push({...actor(562,665),i,has:false,paid:false,color:Math.floor(Math.random()*4)})
+ arrival=3.8
+ }
+ let queue=0
+ for(let c of customers){
+ if(c.paid){walk(c,755,629,dt*155);continue}
+ if(!c.has){
+ let spot=customers.slice(0,customers.indexOf(c)).filter(o=>!o.has&&o.i===c.i).length
+ if(walk(c,440+spot%2*47,row(c.i)+Math.floor(spot/2)*49,dt*114)&&!spot&&s.stock[c.i]){
+ s.stock[c.i]--;c.has=true
+ }
+ }else{
+ let pos=queue++
+ if(walk(c,581,361+pos*52,dt*145)&&pos===0&&(s.clerk||near(650,303,100))){
+ c.timer=(c.timer||0)+dt
+ if(c.timer>.55){
+ let amount=5+c.i*4;s.coins+=amount;s.sold++;c.paid=true
+ pop(639,234,'+'+amount+' 🪙');save()
+ }
+ }
+ }
+ }
+ customers=customers.filter(c=>c.x<750||!c.paid)
+ if(s.farmer){
+ let f=farmer,i=f.i
+ if(walk(f,f.loaded?299:165,row(i)+30,dt*121)){
+ if(!f.loaded&&crops[i]>=1&&s.stock[i]<10){crops[i]--;f.loaded=true}
+ else if(f.loaded&&s.stock[i]<14){s.stock[i]++;f.loaded=false;f.i=(i+1)%s.open;save()}
+ else if(s.stock[i]>=10){f.loaded=false;f.i=(i+1)%s.open}
+ }
+ }
+ pops=pops.filter(p=>t-p.start<.85)
+ $('hint').textContent=t<until?toast:tip
+ $('cash').textContent='🪙 '+s.coins
+ $('bag').textContent='Basket '+s.pack.length+'/'+s.capacity
 }
-const dark='#221b39',cream='#ffe5bb'
-function rect(a,b,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(a),Math.round(b),w,h)}
-function label(t,a,b,size=10,c=cream){ctx.fillStyle=c;ctx.font='bold '+size+'px monospace';ctx.textAlign='center';ctx.fillText(t,a,b)}
-function counter(a,b,w){
- rect(a,b,w,37,dark);rect(a+2,b+3,w-4,30,'#74415b')
- for(let j=5;j<w-6;j+=12)rect(a+j,b+18,8,13,'#98556a')
- rect(a+1,b+1,w-2,14,'#cb806f');rect(a+1,b+1,w-2,3,cream)
+function box(x,y,w,h,c,r=6){
+ g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()
 }
+function oval(x,y,w,h,c){g.fillStyle=c;g.beginPath();g.ellipse(x,y,w,h,0,0,7);g.fill()}
+function text(v,x,y,size,c=ink){g.font='900 '+size+'px system-ui';g.textAlign='center';g.fillStyle=c;g.fillText(v,x,y)}
+function tag(v,x,y,w=100,c=cream){box(x-w/2,y-19,w,27,ink,12);text(v,x,y,16,c)}
+function crop(x,y,i,r=11){
+ oval(x,y,r,r*1.04,'#783866');oval(x,y-2,r,r,colors[i]);oval(x-3,y-5,r*.25,r*.23,cream);oval(x+3,y-r-2,r*.6,r*.26,'#419467')
+}
+function animal(x,y,c,ears=0,step=0){
+ let b=Math.sin(step)*2;y+=b
+ oval(x,y+3,23,7,'#42205644')
+ for(let d of [-1,1])oval(x+d*8,y+d*b,6,5,ink)
+ box(x-14,y-27,28,26,c,10);box(x-11,y-20,22,17,ears===2?'#387486':'#b376b1',6)
+ for(let d of [-1,1]){
+ oval(x+d*14,y-46,8,ears===1?17:9,ink);oval(x+d*14,y-46,5,ears===1?14:6,c)
+ }
+ oval(x,y-33,23,19,ink);oval(x,y-34,21,17,c)
+ for(let d of [-1,1]){
+ if(ears===2)oval(x+d*10,y-33,10,7,ink)
+ oval(x+d*9,y-34,3,4,ears===2?cream:ink)
+ oval(x+d*14,y-27,4,2,'#ee8a9a')
+ }
+ oval(x,y-26,6,4,cream);oval(x,y-28,3,2,ink)
+}
+function render(){
+ g.clearRect(0,0,760,680)
+ box(12,52,736,612,'#301f55',42);box(12,39,736,611,'#a776bd',42);box(12,28,736,607,'#dac5ed',42)
+ for(let i=0;i<12;i++)for(let j=0;j<10;j++)box(24+i*60,40+j*58,58,56,(i+j)%2?'#ebd9fa':'#e3cff5',8)
+ box(24,47,161,554,'#88cdb2',30)
+ for(let i=0;i<3;i++){
+ let y=row(i)
+ if(i>=s.open){
+ box(41,y-53,127,104,'#66b39e',22);text('✿',105,y,37,'#b6e8bf')
+ tag(fruit[i]+' · '+[0,15,45][i],105,y+42,120)
+ box(288,y-45,142,94,'#ccb6e1',19);text('＋',359,y+9,32,'#a88dc4');continue
+ }
+ box(39,y-57,132,108,'#527e75',20);box(39,y-63,132,106,'#f5bd85',20);box(45,y-57,120,94,'#86526a',16)
+ for(let k=0;k<6;k++){
+ let a=66+k%3*39,b=y-27+Math.floor(k/3)*42
+ oval(a-5,b,12,8,'#62be79');oval(a+6,b-4,11,9,'#a1d675')
+ if(k<Math.floor(crops[i]))crop(a,b,i,13)
+ }
+ tag(fruit[i],105,y+64)
+ box(291,y-44,136,94,'#7e4b76',14);box(291,y-47,136,78,'#f3b27c',12);box(299,y-33,120,53,'#985362')
+ for(let k=0;k<Math.min(s.stock[i],10);k++)crop(312+k%5*23,y-17+Math.floor(k/5)*23,i,10)
+ for(let k=0;k<8;k++)box(287+18*k,y-68,18,33,k%2?cream:colors[i],7)
+ tag(fruit[i]+' × '+s.stock[i],359,y+51,114)
+ }
+ box(591,250,129,97,'#714c84',18);box(591,240,129,88,'#ffd39e',18)
+ box(618,249,72,37,ink);text('$',654,276,25,'#95ffbf');tag('TILL',655,317,82)
+ for(let i=0;i<5;i++)text('·',574,379+i*44,27,'#ad89bb')
+ for(let a of [527,599,674]){oval(a,65,35,33,'#498b81');oval(a-7,54,28,26,'#71be94');text('✿',a,61,24,cream)}
+ for(let c of customers){
+ animal(c.x,c.y,['#f7ca87','#ffe1d7','#ffc4d7','#cd99e4'][c.color],c.color%2,c.step)
+ if(!c.paid){oval(c.x+20,c.y-59,15,15,cream);if(c.has)text('$',c.x+20,c.y-53,17);else crop(c.x+20,c.y-57,c.i,8)}
+ }
+ if(s.clerk){animal(688,266,'#f8a78b',1);tag('Pip',688,193,60)}
+ if(s.farmer){let f=farmer;animal(f.x,f.y,'#97d9ac',0,f.step);if(f.loaded)crop(f.x+20,f.y-14,f.i);tag('Fern',f.x,f.y-65,66)}
+ let {x,y,step}=player
+ oval(x,y,34,13,'#ffda75');animal(x,y,'#b7a8d8',2,step)
+ for(let j=0;j<s.pack.length;j++)crop(x+25+j%2*12,y-12-Math.floor(j/2)*14,s.pack[j],9)
+ text('▼',x,y-64+3*Math.sin(t*5),20,ink)
+ for(let p of pops)tag(p.msg,p.x,p.y-(t-p.start)*62,84,gold)
+}
+let last=performance.now()
 function frame(now){
- work(Math.min(.1,(now-last)/1000));move(Math.min(.05,(now-last)/1000));last=now
- let t=now/180,n=nearest()
- rect(0,0,400,458,dark)
- for(let j=0;j<20;j++)for(let i=0;i<20;i++)rect(i*20,60+j*20,20,20,(i+j)%2?'#574572':'#50406a')
- for(let i=0;i<4;i++){
- let a=stations[i][0]
- rect(a-37,4,74,67,'#89609a');rect(a-34,7,68,60,'#513680')
- for(let k=0;k<8;k++){
- let h=10+(k*37+i*13)%29
- rect(a-34+k*8,65-h,8,h,'#30254e')
- rect(a-32+k*8,68-h,2,3,k%2?'#f9ab88':'#a077d9')
- }
- rect(a-2,6,4,61,dark);rect(a-34,30,68,3,dark)
- rect(a,0,1,17,dark);rect(a-8,17,17,6,'#f6a273');rect(a-5,23,11,3,cream)
- }
- counter(17,70,366)
- rect(85,141,230,87,'#382c55');rect(89,145,222,79,'#966085');rect(91,147,218,75,'#70436b')
- for(let i=100;i<310;i+=20){label('◆',i,159,8,'#be7a94');label('◆',i,218,8,'#be7a94')}
- label('V E L V E T P A W',200,188,12,'#b77995')
- counter(116,261,168)
- for(let i=0;i<4;i++)label(foods[i],stations[i][0],82,20)
- label('🐈',26,195,28);label(hats[s.hat],24,173,14)
- label(['🐱','🐰','🦊','🐻'][s.n%4],200,317,26)
- for(let i=0;i<4;i++)label('🪴',377,135+i*42,21)
- s.room.forEach(i=>label(rooms[i],23+i*72,286,19))
- stations.slice(0,6).forEach(([a,b,name],i)=>{
- let active=i===n||dest?.[2]===i,z=i===5?b+15:b
- rect(a-23,z-9,46,14,active?cream:dark);label(name,a,z+2,10,active?dark:cream)
- })
- for(let [i,q] of tables.entries()){
- let u=q.x
- rect(u-41,370,82,84,'#382444');rect(u-39,372,78,80,'#76466a')
- for(let d of [-1,1]){rect(u+30*d-7,394,14,24,dark);rect(u+30*d-5,396,10,18,'#ce7596')}
- rect(u-26,385,52,45,dark);rect(u-24,386,48,38,'#ab605d');rect(u-24,386,48,32,'#edaa80')
- rect(u-6,386,12,32,'#ffdfae')
- if(q.phase!==0&&q.phase!==3)label(['🐼','🐰','🦊','🐻'][q.guest],u-29,402,18)
- label(['🌷',foods[q.drink],'🍹','🍽️','🥧'][q.phase],u,410,16)
- rect(u-36,432,72,16,n===6+i?cream:dark)
- label((i+1)+' '+stages[q.phase],u,444,10,n===6+i?dark:cream)
- }
- for(let i of s.crew){
- let w=workers[i],u=w.x,v=w.y
- rect(u-10,v-4,20,5,dark);rect(u-7,v-16,14,13,['#ff9c99','#80dac7','#ffc577','#a3afff'][i])
- label(staff[i][0],u,v-12,19)
- if(w.task)label(['📋','☕','🍹','🧽'][w.task.phase],u+13,v-9,12)
- rect(u-15,v-42,30,10,dark);label(staff[i][1],u,v-34,8,cream)
- }
- let a=Math.round(x),b=Math.round(y),stride=walking?Math.round(3*Math.sin(t*3)):0
- rect(a-13,b-4,26,5,'#342442')
- for(let d of [-1,1])rect(a+d*5-3,b-9+stride*d,6,9,dark)
- b-=Math.abs(stride)
- rect(a-11,b-24,22,17,dark);rect(a-9,b-22,18,13,'#ffae74');rect(a-5,b-22,10,13,'#a996ee')
- rect(a-12,b-39,24,18,dark);rect(a-9,b-34,18,11,'#ffcb97')
- for(let d of [-1,1])rect(a+dir*2+d*4,b-32,2,4,dark)
- rect(a-9,b-44,18,6,'#bda3ff');rect(a-13,b-40,26,5,'#8962d3')
- if(mix.length)label('☕',a+14,b-11,13)
- label('▼',a,b-49+Math.sin(t)*2,9,cream)
- el('action').textContent='E · '+(stations[n]?.[2]||'Use')
- requestAnimationFrame(frame)
+ if(!panel.open){update(Math.min(.05,(now-last)/1000));render()}
+ else{keys={};target=null}
+ last=now;requestAnimationFrame(frame)
 }
-draw();say('Pick up the ingredients at the back counter.');requestAnimationFrame(frame)
+requestAnimationFrame(frame)
 </script></html>
