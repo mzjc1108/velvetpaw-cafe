@@ -57,7 +57,7 @@ dialog{color:#382446}#office{background:#28213e}#office h2{font:700 30px monospa
 <small>✦　VELVETPAW INC.　✦</small>
 <h2>The corner office</h2>
 <div id="cash"></div>
-<p>Hire baristas to fill takeaway orders while you run the café. Each earns 2 coins per drink. The rest is yours.</p>
+<p>Baristas take turns serving guests. The others handle takeaways. Pick up an ingredient to claim the current order. Each earns 2 coins per drink. The rest is yours.</p>
 <div id="books"></div>
 <div id="team"></div>
 <p id="report" aria-live="polite">Your crew works while the game is open.</p>
@@ -76,9 +76,30 @@ const staff=[
  ['👨🏽‍🍳','Theo','Dragon mocha',65,7,8],
  ['👩🏼‍🍳','Nova','Stardust chai',140,5,10]
 ]
-let ticks=[0,0,0,0]
+let ticks=[0,0,0,0],job=null
+function lead(){return s.crew[s.n%s.crew.length]}
+function work(){
+ let i=lead()
+ if(i===undefined||locked||mix.length){job=null;return}
+ let [,name,,,seconds,price]=staff[i]
+ if(!job||job.guest!==s.n||job.i!==i)job={guest:s.n,i,start:performance.now(),route:[[345,219],[211,247],...s.recipe.map(k=>[stations[k][0],137]),[211,247],[211,247]]}
+ let part=(performance.now()-job.start)/1000/seconds*(job.route.length-1)
+ let phase=Math.floor(part)
+ if(part>=job.route.length-1){
+ let sale=price+s.room.length+Math.min(5,Math.floor(s.bond/3))
+ s.sales+=sale;s.orders++;s.coins+=sale-2
+ put('report',name+' served '+friends[s.n%4]+' · +'+(sale-2)+' after wages')
+ s.n++;s.recipe=Array.from({length:s.n>=4?3:2},()=>Math.floor(Math.random()*4))
+ job=null;draw();say(name+' delivered · +'+(sale-2)+' coins');return
+ }
+ let message=phase===0?'Taking order':phase<=s.recipe.length?'Getting '+names[s.recipe[phase-1]]:phase===s.recipe.length+1?'Delivering':'Served'
+ if(message!==job.message){job.message=message;say(name+' · '+message)}
+ let [a,b]=job.route[phase],[u,v]=job.route[phase+1]
+ job.x=a+(u-a)*(part-phase);job.y=b+(v-b)*(part-phase)
+ job.item=phase>s.recipe.length?'☕':phase>1?foods[s.recipe[phase-2]]:''
+}
 function office(){
- put('cash','🪙 '+s.coins+' available · '+s.orders+' takeaways')
+ put('cash','🪙 '+s.coins+' available · '+s.orders+' staff orders')
  let wages=s.orders*2
  put('books',[['Sales',s.sales],['Wages',wages],['Net after wages',s.sales-wages]].map(([k,v])=>'<div>'+v+'<small>'+k+'</small></div>').join(''))
  put('team',staff.map(([icon,name,drink,cost,seconds,price],i)=>{
@@ -97,6 +118,7 @@ setInterval(()=>{
  let changed=false
  for(let i of s.crew){
  let [,name,drink,,seconds,price]=staff[i]
+ if(i===lead()&&!mix.length&&!locked){el('bar'+i).value=job?(performance.now()-job.start)/1000:0;continue}
  if(++ticks[i]>=seconds){
  ticks[i]=0;s.sales+=price;s.orders++;s.coins+=price-2;changed=true
  put('report',name+' sold a '+drink+' · +'+(price-2)+' after wages')
@@ -129,7 +151,7 @@ function clearCup(){if(!locked){mix=[];draw();say('Collect the order at the back
 function add(i){
  if(locked)return
  if(mix.length===s.recipe.length)mix=[]
- mix.push(i);draw();say(mix.length===s.recipe.length?'Deliver at the bottom counter.':'Tap the cup to empty it')
+ job=null;mix.push(i);draw();say(mix.length===s.recipe.length?'Deliver at the bottom counter.':'Tap the cup to empty it')
 }
 function sparkle(x){
  for(let i=0;i<18;i++){
@@ -174,7 +196,7 @@ function menu(done=false){
  modal(done?'Closing time ✦':'Velvetpaw Café','<p>'+s.n+' drinks served · '+s.coins+' coins</p><button onclick="el(\'panel\').close()">'+(done?'Open tomorrow':'Resume')+'</button><button onclick="restart()">Start over</button>')
 }
 function restart(){
- modal('Reset your café?','This clears your staff, earnings, hearts and purchases.<br><button onclick="s=fresh();put(&quot;report&quot;,&quot;New café opened!&quot;);clearCup();el(\'panel\').close()">Reset everything</button>')
+ modal('Reset your café?','This clears your staff, earnings, hearts and purchases.<br><button onclick="job=null;s=fresh();put(&quot;report&quot;,&quot;New café opened!&quot;);clearCup();el(\'panel\').close()">Reset everything</button>')
 }
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
 const stations=[[74,96,'Berry'],[158,96,'Blue'],[242,96,'Honey'],[326,96,'Mint'],[200,277,'Serve'],[26,194,'Mochi']]
@@ -222,7 +244,7 @@ function counter(a,b,w){
  rect(a+1,b+1,w-2,14,'#cb806f');rect(a+1,b+1,w-2,3,cream)
 }
 function frame(now){
- move(Math.min(.05,(now-last)/1000));last=now
+ work();move(Math.min(.05,(now-last)/1000));last=now
  let t=now/180,n=nearest()
  rect(0,0,400,320,dark)
  for(let j=0;j<13;j++)for(let i=0;i<20;i++)rect(i*20,60+j*20,20,20,(i+j)%2?'#574572':'#50406a')
@@ -245,12 +267,18 @@ function frame(now){
  for(let i=0;i<4;i++)label(foods[i],stations[i][0],82,20)
  label('🐈',26,195,28);label(hats[s.hat],24,173,14)
  label(['🐱','🐰','🦊','🐻'][s.n%4],200,317,26)
- for(let i=0;i<4;i++)label(s.crew.includes(i)?staff[i][0]:'🪴',377,135+i*42,21)
+ for(let i=0;i<4;i++)label(s.crew.includes(i)&&job?.i!==i?staff[i][0]:'🪴',377,135+i*42,21)
  s.room.forEach(i=>label(rooms[i],23+i*72,286,19))
  stations.forEach(([a,b,name],i)=>{
  let active=i===n||dest?.[2]===i,z=i===5?b+15:b
  rect(a-23,z-9,46,14,active?cream:dark);label(name,a,z+2,10,active?dark:cream)
  })
+ if(job){
+ let {x:u,y:v,i,item}=job
+ rect(u-13,v-4,26,5,dark);rect(u-8,v-18,16,14,'#77d9c1')
+ label(staff[i][0],u,v-13,23);label(item,u+14,v-8,13)
+ rect(u-16,v-46,32,11,dark);label(staff[i][1],u,v-38,8,'#9df5dd')
+ }
  let a=Math.round(x),b=Math.round(y),stride=walking?Math.round(3*Math.sin(t*3)):0
  rect(a-13,b-4,26,5,'#342442')
  for(let d of [-1,1])rect(a+d*5-3,b-9+stride*d,6,9,dark)
