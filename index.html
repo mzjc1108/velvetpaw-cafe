@@ -112,7 +112,7 @@ function work(dt){
  for(let i of s.crew){
  let w=workers[i]
  if(!w.task){
- let q=tables.filter(q=>!q.busy&&q.phase<4&&(s.crew.includes(q.phase)?q.phase:i===s.crew[0])===i).sort((a,b)=>(tables.indexOf(a)+4-(w.next||0))%4-(tables.indexOf(b)+4-(w.next||0))%4)[0]
+ let q=tables.filter(q=>!q.busy&&q.phase<4&&(s.crew.includes(q.phase)?q.phase:s.crew[0])===i).sort((a,b)=>(tables.indexOf(a)+4-(w.next||0))%4-(tables.indexOf(b)+4-(w.next||0))%4)[0]
  if(!q)continue
  w.next=(tables.indexOf(q)+1)%4;q.busy=true;w.task=q;w.pause=0
  let table=[q.x,367],bar=[stations[q.drink][0],135]
