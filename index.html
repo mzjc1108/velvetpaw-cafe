@@ -1,0 +1,203 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Velvetpaw Café</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#331b53;color:#482657;font: bold 18px 'Avenir Next',system-ui;display:grid;place-items:center;min-height:100dvh;overflow-x:hidden}
+main{width:min(100vw,150dvh);height:max(590px,100dvh);position:relative;background:linear-gradient(#673e96,#efa6e0);overflow:hidden;isolation:isolate}
+svg{width:100%;height:100%;position:absolute;inset:0;z-index:-1}
+button{font:inherit;color:inherit;background:#fff2db;border:2px solid #60396f;border-radius:24px;padding:9px 16px;box-shadow:0 4px #50285f;cursor:pointer;transition:.18s}
+button:hover{transform:translateY(-4px);background:#ffdaf2}button:active{transform:translateY(3px)}button:disabled{opacity:.55;cursor:default}
+header,footer,#row{display:flex;align-items:center;justify-content:center;gap:9px}header{justify-content:space-between;padding:14px;color:white;text-shadow:0 2px #602d76}
+h1{font:italic bold clamp(20px,4vw,46px) Georgia;margin:0;color:#fff1d5}
+#order,#msg,#brew,#goal{position:absolute;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+#order{top:18%;background:#fff8eb;border-radius:28px;padding:10px 23px;box-shadow:0 5px #713c82;font-size:clamp(16px,2.5vw,25px)}
+#order:after{content:'';position:absolute;bottom:-13px;left:44%;border:9px solid transparent;border-top-color:#fff8eb}
+#brew{top:57%;width:100%}#cup{font-size:clamp(24px,4vh,38px);display:inline-block;filter:drop-shadow(0 0 9px #ffdc89)}
+#msg{top:69%;color:#fff1cc;font-size:clamp(13px,2vw,19px)}
+#row{position:absolute;top:75%;width:100%}footer{position:absolute;bottom:3%;width:100%}
+footer button,#cast{background:#e2c1ff}#goal{top:10%;color:#ffe5fc;font-size:14px}
+dialog{border:4px solid #a273c5;border-radius:34px;background:#fff2ed;color:inherit;text-align:center;width:min(92vw,460px);padding:24px}
+dialog::backdrop{background:#26114199}dialog button{margin:7px}h2{font:italic bold 32px Georgia;margin:8px}
+.float{animation:bob 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes pop{from{transform:translateY(10px) scale(.65)}to{transform:translateY(-100px) scale(1.5);opacity:0}}
+.spark{position:absolute;pointer-events:none;animation:pop 1s forwards;color:#fff9a4;font-size:28px}
+@media(max-width:650px),(max-height:570px){button{padding:8px;font-size:14px}header{padding:7px;font-size:14px}footer,#row{gap:4px}#cup{font-size:22px;padding:5px}#order{padding:7px 14px}}
+html{scroll-behavior:smooth}
+#office{background:linear-gradient(#542d72,#321848);color:#fff0fc;min-height:100svh;width:min(100vw,150dvh);padding:6vh max(5%,calc((100% - 760px)/2));text-align:center}
+#office h2{color:#ffe2ad;font-size:clamp(32px,6vw,56px)}
+#office p,small{font:500 16px/1.55 system-ui;color:#ebceff}
+#books{display:flex;justify-content:space-around;margin:30px auto;color:#ffdf99;font-size:24px}
+small{display:block;font-size:14px}
+article{display:flex;gap:14px;align-items:center;text-align:left;border-top:1px solid #ac83c4;padding:20px 0}
+article div{flex:1}article b{font-size:38px}article button{background:#ffcae9}
+progress{accent-color:#ffb3da;width:100%;height:12px}
+#cash{color:#ffe399}#office a{color:#ffd0ef}
+@media(max-width:500px){footer button{padding:7px 5px;font-size:12px}article b{font-size:28px}article{gap:8px}#office{padding:28px 4vw}header{font-size:12px}h1{font-size:17px}}
+</style>
+<main id="cafe">
+<svg viewBox="0 0 900 720" preserveAspectRatio="none">
+<defs>
+<linearGradient id="night" x2="0" y2="1"><stop stop-color="#291d68"/><stop offset=".7" stop-color="#b077e0"/><stop offset="1" stop-color="#ffbfdc"/></linearGradient>
+<linearGradient id="wood" x2="0" y2="1"><stop stop-color="#b56b9d"/><stop offset="1" stop-color="#542d72"/></linearGradient>
+<pattern id="wall" width="60" height="80" patternUnits="userSpaceOnUse"><path d="M30 0L60 40 30 80 0 40Z" fill="none" stroke="#ffcaff" opacity=".15"/><text x="24" y="45" fill="#ffcdf4" opacity=".3">✦</text></pattern>
+</defs>
+<rect width="900" height="720" fill="url(#wall)"/>
+<rect x="185" y="32" width="530" height="440" rx="170" fill="url(#night)" stroke="#502653" stroke-width="18"/>
+<g id="stars"></g>
+<path d="M611 88a46 46 0 1 0 55 65Q600 163 611 88" fill="#ffedac"/>
+<path d="M200 384V316L248 274 295 315V340L355 286 420 336 498 259 590 335 634 273 710 336V400" fill="#624095"/>
+<path d="M295 82V390M605 82V390M186 215H715" stroke="#522966" stroke-width="12"/>
+<path d="M0 0H340Q284 165 153 222Q211 301 188 426H0ZM900 0H560Q616 165 747 222Q689 301 712 426H900Z" fill="#713699" stroke="#542565" stroke-width="6"/>
+<path d="M70 0Q80 143 152 219L83 385M225 0Q220 130 152 219M830 0Q820 143 748 219L817 385M675 0Q680 130 748 219" fill="none" stroke="#9954b6" stroke-width="26"/>
+<path d="M0 42Q224 201 450 44Q680 201 900 42" fill="none" stroke="#ffcf95" stroke-width="3"/>
+<g id="lights"></g><g id="decor"></g>
+<g transform="translate(450 330)"><g id="guest" class="float"></g></g>
+<rect y="387" width="900" height="333" fill="url(#wood)"/>
+<path d="M0 389H900M0 462H900M0 618H900" stroke="#ffbcbe" stroke-width="6"/>
+<path d="M0 476H900M0 628H900" stroke="#623267" stroke-width="10"/>
+<g transform="translate(724 375) scale(.77)"><g id="pet" class="float"></g></g>
+<text x="65" y="420" font-size="99">🫖</text>
+</svg>
+<header><h1>Velvetpaw Café</h1><span id="money"></span><button onclick="menu()">☾ Day</button></header>
+<div id="goal"></div><div id="order"></div>
+<div id="brew"><button id="cup" onclick="clearCup()" aria-label="Empty cup"></button> <button id="cast" onclick="serve()">✧ Cast & serve</button></div>
+<div id="msg" aria-live="polite"></div><div id="row"></div>
+<footer><button onclick="shop('pet')">🐾 Mochi</button><button onclick="shop('hat')">🎀 Dress up</button><button onclick="shop('room')">✨ Decorate</button><button onclick="el('office').scrollIntoView()">Staff ↓</button></footer>
+<dialog id="panel"></dialog></main>
+<section id="office">
+<small>✦　VELVETPAW INC.　✦</small>
+<h2>The corner office</h2>
+<div id="cash"></div>
+<p>Hire baristas to fill takeaway orders while you run the café. Each earns 2 coins per drink. The rest is yours.</p>
+<div id="books"></div>
+<div id="team"></div>
+<p id="report" aria-live="polite">Your crew works while the game is open.</p>
+<a href="#cafe">↑ Back to the café</a>
+</section>
+<script>
+const el=id=>document.getElementById(id), put=(id,s)=>el(id).innerHTML=s
+const foods=['🍓','🫐','🍯','🌿'],names=['Berry','Blue','Honey','Mint'],friends=['Pip','Clover','Peaches','Biscuit']
+const hats=['','🎀','👑','🎩','🌸','🪄'],rooms=['🪴','🌷','🕯️','🔮','🪷']
+let s,mix=[],locked=false
+function fresh(){return {crew:[],sales:0,orders:0,coins:6,n:0,bond:0,hat:1,owned:[0,1],room:[],bought:[],fed:-1,pet:-1,recipe:[0,2]}}
+try{s=JSON.parse(localStorage.velvetpaw1)}catch{}s={...fresh(),...s}
+const staff=[
+ ['🧑🏻‍🍳','Luna','Rose latte',6,12,5],
+ ['👩🏾‍🍳','Ivy','Moon matcha',25,9,6],
+ ['👨🏽‍🍳','Theo','Dragon mocha',65,7,8],
+ ['👩🏼‍🍳','Nova','Stardust chai',140,5,10]
+]
+let ticks=[0,0,0,0]
+function office(){
+ put('cash','🪙 '+s.coins+' available · '+s.orders+' takeaways')
+ let wages=s.orders*2
+ put('books',[['Sales',s.sales],['Wages',wages],['Net after wages',s.sales-wages]].map(([k,v])=>'<div>'+v+'<small>'+k+'</small></div>').join(''))
+ put('team',staff.map(([icon,name,drink,cost,seconds,price],i)=>{
+ let hired=s.crew.includes(i)
+ return '<article><b>'+icon+'</b><div>'+name+'<small>'+drink+' · '+price+' 🪙 every '+seconds+'s</small>'+(hired?'<progress aria-label="'+name+' brewing" id="bar'+i+'" max="'+seconds+'" value="'+ticks[i]+'"></progress>':'')+'</div>'+(hired?'On shift':'<button onclick="hire('+i+')" '+(s.coins<cost?'disabled':'')+'>Hire · '+cost+' 🪙</button>')+'</article>'
+ }).join(''))
+}
+function hire(i){
+ let cost=staff[i][3]
+ if(s.crew.includes(i)||s.coins<cost)return
+ s.coins-=cost;s.crew.push(i);ticks[i]=0
+ put('report',staff[i][1]+' is brewing their first order!')
+ draw()
+}
+setInterval(()=>{
+ let changed=false
+ for(let i of s.crew){
+ let [,name,drink,,seconds,price]=staff[i]
+ if(++ticks[i]>=seconds){
+ ticks[i]=0;s.sales+=price;s.orders++;s.coins+=price-2;changed=true
+ put('report',name+' sold a '+drink+' · +'+(price-2)+' after wages')
+ }
+ el('bar'+i).value=ticks[i]
+ }
+ if(changed){
+ if(!locked)draw()
+ else {office();localStorage.velvetpaw1=JSON.stringify(s)}
+ }
+},1000)
+function face(i,hat=''){
+ let color=['#ffdcac','#fff0ed','#f9b8d5','#cb9b87','#d9bfff'][i]
+ return '<g stroke="#4b2858" stroke-width="5" fill="'+color+'">'+[-1,1].map(d=>i===1?'<ellipse cx="'+d*39+'" cy="-65" rx="20" ry="48"/>':i===3?'<circle cx="'+d*58+'" cy="-42" r="29"/>':'<path d="M'+d*76+' 0 L'+d*70+' -82 L0 -39Z"/>').join('')+
+ '<ellipse cy="4" rx="84" ry="67"/><path d="M-14 20q7 12 14 0q7 12 14 0" fill="none" stroke-linecap="round"/></g>'+
+ [-1,1].map(d=>'<ellipse cx="'+d*51+'" cy="17" rx="15" ry="8" fill="#fa87aa"/><ellipse cx="'+d*32+'" cy="-2" rx="10" ry="14" fill="#442450"/><circle cx="'+(d*32-3)+'" cy="-7" r="4" fill="white"/><ellipse cx="'+d*49+'" cy="59" rx="20" ry="13" fill="'+color+'" stroke="#4b2858" stroke-width="4"/>').join('')+
+ '<text text-anchor="middle" y="-43" font-size="65">'+hat+'</text>'
+}
+for(let i=0;i<57;i++)el('stars').innerHTML+='<text fill="#ffdaff" x="'+(225+i*137%450)+'" y="'+(81+i*71%242)+'">✦</text>'
+for(let i=0;i<20;i++)el('lights').innerHTML+='<circle fill="#ffedac" cx="'+(i*45+22)+'" cy="'+(44+79*(1-((i%10-4.5)/5)**2))+'" r="7"/>'
+put('row',foods.map((f,i)=>'<button onclick="add('+i+')">'+f+' '+names[i]+'</button>').join(''))
+function draw(){
+ office()
+ try{localStorage.velvetpaw1=JSON.stringify(s)}catch{}
+ put('money','🪙 '+s.coins+'　♡ '+s.bond)
+ put('goal','Day '+(1+Math.floor(s.n/6))+'　·　'+s.n%6+' / 6 guests')
+ put('guest',face(s.n%4));put('pet',face(4,hats[s.hat]))
+ put('decor',s.room.map(i=>'<text x="'+[20,787,142,605,260][i]+'" y="'+[378,375,370,377,379][i]+'" font-size="74">'+rooms[i]+'</text>').join(''))
+ put('order',friends[s.n%4]+' wants　'+s.recipe.map(i=>foods[i]).join(' + '))
+ put('cup',mix.map(i=>foods[i]).join('')||'☕')
+}
+function say(t){el('msg').textContent=t}
+function clearCup(){if(!locked){mix=[];draw();say('Pick the flavors in the bubble')}}
+function add(i){
+ if(locked)return
+ if(mix.length===s.recipe.length)mix=[]
+ mix.push(i);draw();say(mix.length===s.recipe.length?'Cast your spell!':'Tap the cup to empty it')
+}
+function sparkle(x){
+ for(let i=0;i<18;i++){
+ let a=document.createElement('span');a.className='spark';a.textContent=i%2?'✦':'♡';a.style.left=x-14+Math.random()*27+'%';a.style.top=42+Math.random()*21+'%';el('brew').parentNode.append(a);setTimeout(()=>a.remove(),1050)
+ }
+}
+function serve(){
+ if(locked)return
+ if([...mix].sort().join()!=[...s.recipe].sort().join()){mix=[];draw();say('Oops! Try the fruit and flavors in the bubble.');return}
+ locked=true;let tip=4+Math.min(5,Math.floor(s.bond/3))+s.room.length
+ sparkle(50);put('order','Delicious!　♡');put('cup','🍹');say('+'+tip+' coins　✦　Thank you!')
+ setTimeout(()=>{
+ s.coins+=tip;s.n++;mix=[];locked=false
+ s.recipe=Array.from({length:s.n>=4?3:2},()=>Math.floor(Math.random()*4))
+ draw();say('Match the order, then cast ✧')
+ if(s.n%6===0)menu(true)
+ },950)
+}
+function modal(title,body){
+ put('panel','<h2>'+title+'</h2>'+body+'<p><button onclick="el(\'panel\').close()">Back to café</button></p>')
+ el('panel').showModal()
+}
+function shop(k){
+ if(locked)return
+ if(k==='pet')return modal('Mochi ♡ '+s.bond,'<svg style="position:static;width:160px;height:150px" viewBox="-110 -115 220 200">'+face(4,hats[s.hat])+'</svg><br>'+['pet','fed'].map((a,i)=>'<button '+(s[a]===s.n?'disabled':'')+' onclick="care(\''+a+'\')">'+(i?'Give milk 🥛':'Pet ♡')+'</button>').join('')+'<p>Every 3 hearts earns an extra coin per drink, up to 5. Care again after serving.</p>')
+ let hat=k==='hat',list=hat?hats:rooms
+ modal(hat?'Mochi’s wardrobe':'Enchanted counter','🪙 '+s.coins+'<p>'+(hat?'Choose a look':'Each decoration adds 1 coin per drink')+'</p>'+list.map((f,i)=>{
+ let own=(hat?s.owned:s.bought).includes(i),on=hat?s.hat===i:s.room.includes(i),cost=5+i*3
+ return '<button '+(!own&&cost>s.coins?'disabled':'')+' onclick="buy(\''+k+'\','+i+')">'+(f||'Bare')+' '+(on?'✓':own?'Wear'.replace('Wear',hat?'Wear':'Place'):cost+' 🪙')+'</button>'
+ }).join(''))
+}
+function care(a){if(s[a]===s.n)return;s[a]=s.n;s.bond++;draw();shop('pet');sparkle(80)}
+function buy(k,i){
+ let hat=k==='hat',list=hat?s.owned:s.bought,cost=5+i*3
+ if(!list.includes(i)){if(cost>s.coins)return;s.coins-=cost;list.push(i)}
+ if(hat)s.hat=i
+ else s.room=s.room.includes(i)?s.room.filter(j=>j!==i):[...s.room,i]
+ draw();el('panel').close();sparkle(hat?80:50)
+}
+function menu(done=false){
+ if(locked)return
+ modal(done?'Closing time ✦':'Velvetpaw Café','<p>'+s.n+' drinks served · '+s.coins+' coins</p><button onclick="el(\'panel\').close()">'+(done?'Open tomorrow':'Resume')+'</button><button onclick="restart()">Start over</button>')
+}
+function restart(){
+ modal('Reset your café?','This clears your staff, earnings, hearts and purchases.<br><button onclick="s=fresh();put(&quot;report&quot;,&quot;New café opened!&quot;);clearCup();el(\'panel\').close()">Reset everything</button>')
+}
+function fit(){
+ const box=document.querySelector('main').getBoundingClientRect()
+ const ratio=box.width*720/(900*box.height)
+ for(const id of ['guest','pet']){
+ let a=id==='pet'?.77:1
+ el(id).parentNode.setAttribute('transform','translate('+(id==='pet'?'724 375':'450 330')+') scale('+a+' '+a*ratio+')')
+ }
+}
+onresize=fit;fit()
+draw();say('Match the order, then cast ✧')
+</script></html>
