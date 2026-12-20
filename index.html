@@ -137,8 +137,6 @@ function face(i,hat=''){
  [-1,1].map(d=>'<ellipse cx="'+d*51+'" cy="17" rx="15" ry="8" fill="#fa87aa"/><ellipse cx="'+d*32+'" cy="-2" rx="10" ry="14" fill="#442450"/><circle cx="'+(d*32-3)+'" cy="-7" r="4" fill="white"/><ellipse cx="'+d*49+'" cy="59" rx="20" ry="13" fill="'+color+'" stroke="#4b2858" stroke-width="4"/>').join('')+
  '<text text-anchor="middle" y="-43" font-size="65">'+hat+'</text>'
 }
-for(let i=0;i<57;i++)el('stars').innerHTML+='<text fill="#ffdaff" x="'+(225+i*137%450)+'" y="'+(81+i*71%242)+'">✦</text>'
-for(let i=0;i<20;i++)el('lights').innerHTML+='<circle fill="#ffedac" cx="'+(i*45+22)+'" cy="'+(44+79*(1-((i%10-4.5)/5)**2))+'" r="7"/>'
 function draw(){
  office()
  try{localStorage.velvetpaw1=JSON.stringify(s)}catch{}
