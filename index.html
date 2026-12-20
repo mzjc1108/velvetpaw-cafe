@@ -32,36 +32,26 @@ article div{flex:1}article b{font-size:38px}article button{background:#ffcae9}
 progress{accent-color:#ffb3da;width:100%;height:12px}
 #cash{color:#ffe399}#office a{color:#ffd0ef}
 @media(max-width:500px){footer button{padding:7px 5px;font-size:12px}article b{font-size:28px}article{gap:8px}#office{padding:28px 4vw}header{font-size:12px}h1{font-size:17px}}
+body,main{background:#19152b;color:#f9e6cb}
+main{width:min(100vw,max(420px,calc(125dvh - 330px)));display:flex;flex-direction:column;height:auto;min-height:0;padding:8px 0 24px;align-items:center;gap:10px}
+header,footer,#order,#cup{position:static;transform:none}
+header,footer,#ticket{width:100%;display:flex;justify-content:space-between;align-items:center;padding:4px 10px;gap:4px}
+h1{font:700 clamp(14px,3vw,24px) monospace}
+button,footer button,#cup{background:#423858;color:#fff1d7;border:1px solid #77658a;box-shadow:none;border-radius:7px;font:600 clamp(12px,2vw,16px) system-ui;padding:8px}
+button:hover,footer button:hover,#action,#office button{background:#ffbb86;color:#271934;transform:none}
+#order{transform:none;background:none;box-shadow:none;padding:0;font:600 clamp(13px,2vw,18px) system-ui}
+#order:after{display:none}#cup{filter:none}
+canvas{width:100%;image-rendering:pixelated;cursor:crosshair;touch-action:manipulation}
+#hint,#status{font:14px system-ui;text-align:center}#status{color:#ffbd88;min-height:19px}
+dialog{color:#382446}#office{background:#28213e}#office h2{font:700 30px monospace}
 </style>
 <main id="cafe">
-<svg viewBox="0 0 900 720" preserveAspectRatio="none">
-<defs>
-<linearGradient id="night" x2="0" y2="1"><stop stop-color="#291d68"/><stop offset=".7" stop-color="#b077e0"/><stop offset="1" stop-color="#ffbfdc"/></linearGradient>
-<linearGradient id="wood" x2="0" y2="1"><stop stop-color="#b56b9d"/><stop offset="1" stop-color="#542d72"/></linearGradient>
-<pattern id="wall" width="60" height="80" patternUnits="userSpaceOnUse"><path d="M30 0L60 40 30 80 0 40Z" fill="none" stroke="#ffcaff" opacity=".15"/><text x="24" y="45" fill="#ffcdf4" opacity=".3">✦</text></pattern>
-</defs>
-<rect width="900" height="720" fill="url(#wall)"/>
-<rect x="185" y="32" width="530" height="440" rx="170" fill="url(#night)" stroke="#502653" stroke-width="18"/>
-<g id="stars"></g>
-<path d="M611 88a46 46 0 1 0 55 65Q600 163 611 88" fill="#ffedac"/>
-<path d="M200 384V316L248 274 295 315V340L355 286 420 336 498 259 590 335 634 273 710 336V400" fill="#624095"/>
-<path d="M295 82V390M605 82V390M186 215H715" stroke="#522966" stroke-width="12"/>
-<path d="M0 0H340Q284 165 153 222Q211 301 188 426H0ZM900 0H560Q616 165 747 222Q689 301 712 426H900Z" fill="#713699" stroke="#542565" stroke-width="6"/>
-<path d="M70 0Q80 143 152 219L83 385M225 0Q220 130 152 219M830 0Q820 143 748 219L817 385M675 0Q680 130 748 219" fill="none" stroke="#9954b6" stroke-width="26"/>
-<path d="M0 42Q224 201 450 44Q680 201 900 42" fill="none" stroke="#ffcf95" stroke-width="3"/>
-<g id="lights"></g><g id="decor"></g>
-<g transform="translate(450 330)"><g id="guest" class="float"></g></g>
-<rect y="387" width="900" height="333" fill="url(#wood)"/>
-<path d="M0 389H900M0 462H900M0 618H900" stroke="#ffbcbe" stroke-width="6"/>
-<path d="M0 476H900M0 628H900" stroke="#623267" stroke-width="10"/>
-<g transform="translate(724 375) scale(.77)"><g id="pet" class="float"></g></g>
-<text x="65" y="420" font-size="99">🫖</text>
-</svg>
-<header><h1>Velvetpaw Café</h1><span id="money"></span><button onclick="menu()">☾ Day</button></header>
-<div id="goal"></div><div id="order"></div>
-<div id="brew"><button id="cup" onclick="clearCup()" aria-label="Empty cup"></button> <button id="cast" onclick="serve()">✧ Cast & serve</button></div>
-<div id="msg" aria-live="polite"></div><div id="row"></div>
-<footer><button onclick="shop('pet')">🐾 Mochi</button><button onclick="shop('hat')">🎀 Dress up</button><button onclick="shop('room')">✨ Decorate</button><button onclick="el('office').scrollIntoView()">Staff ↓</button></footer>
+<header><h1>Velvetpaw / Night Shift</h1><span id="money"></span><button onclick="menu()">Menu</button></header>
+<div id="ticket"><span id="order"></span><button id="cup" onclick="clearCup()"></button></div>
+<canvas width="400" height="320" aria-label="Walk with WASD or arrows. Press E at a station or tap it."></canvas>
+<div id="hint">Tap a station or walk with WASD / arrows</div>
+<div id="status" aria-live="polite"></div>
+<footer><button onclick="shop('hat')">Wardrobe</button><button onclick="shop('room')">Interior</button><button id="action" onclick="use()">E · Use</button><button onclick="el('office').scrollIntoView()">Staff ↓</button></footer>
 <dialog id="panel"></dialog></main>
 <section id="office">
 <small>✦　VELVETPAW INC.　✦</small>
@@ -127,38 +117,34 @@ function face(i,hat=''){
 }
 for(let i=0;i<57;i++)el('stars').innerHTML+='<text fill="#ffdaff" x="'+(225+i*137%450)+'" y="'+(81+i*71%242)+'">✦</text>'
 for(let i=0;i<20;i++)el('lights').innerHTML+='<circle fill="#ffedac" cx="'+(i*45+22)+'" cy="'+(44+79*(1-((i%10-4.5)/5)**2))+'" r="7"/>'
-put('row',foods.map((f,i)=>'<button onclick="add('+i+')">'+f+' '+names[i]+'</button>').join(''))
 function draw(){
  office()
  try{localStorage.velvetpaw1=JSON.stringify(s)}catch{}
- put('money','🪙 '+s.coins+'　♡ '+s.bond)
- put('goal','Day '+(1+Math.floor(s.n/6))+'　·　'+s.n%6+' / 6 guests')
- put('guest',face(s.n%4));put('pet',face(4,hats[s.hat]))
- put('decor',s.room.map(i=>'<text x="'+[20,787,142,605,260][i]+'" y="'+[378,375,370,377,379][i]+'" font-size="74">'+rooms[i]+'</text>').join(''))
- put('order',friends[s.n%4]+' wants　'+s.recipe.map(i=>foods[i]).join(' + '))
- put('cup',mix.map(i=>foods[i]).join('')||'☕')
+ put('money',s.coins+' coins')
+ put('order','Day '+(1+Math.floor(s.n/6))+' / '+friends[s.n%4]+'　'+s.recipe.map(i=>foods[i]).join(' + '))
+ put('cup',mix.length?mix.map(i=>foods[i]).join('')+' ×':'Empty cup')
 }
-function say(t){el('msg').textContent=t}
-function clearCup(){if(!locked){mix=[];draw();say('Pick the flavors in the bubble')}}
+function say(t){el('status').textContent=t}
+function clearCup(){if(!locked){mix=[];draw();say('Collect the order at the back counter.')}}
 function add(i){
  if(locked)return
  if(mix.length===s.recipe.length)mix=[]
- mix.push(i);draw();say(mix.length===s.recipe.length?'Cast your spell!':'Tap the cup to empty it')
+ mix.push(i);draw();say(mix.length===s.recipe.length?'Deliver at the bottom counter.':'Tap the cup to empty it')
 }
 function sparkle(x){
  for(let i=0;i<18;i++){
- let a=document.createElement('span');a.className='spark';a.textContent=i%2?'✦':'♡';a.style.left=x-14+Math.random()*27+'%';a.style.top=42+Math.random()*21+'%';el('brew').parentNode.append(a);setTimeout(()=>a.remove(),1050)
+ let a=document.createElement('span');a.className='spark';a.textContent=i%2?'✦':'♡';a.style.left=x-14+Math.random()*27+'%';a.style.top=42+Math.random()*21+'%';el('cup').parentNode.append(a);setTimeout(()=>a.remove(),1050)
  }
 }
 function serve(){
  if(locked)return
- if([...mix].sort().join()!=[...s.recipe].sort().join()){mix=[];draw();say('Oops! Try the fruit and flavors in the bubble.');return}
+ if([...mix].sort().join()!=[...s.recipe].sort().join()){mix=[];draw();say('Wrong mix. Try again.');return}
  locked=true;let tip=4+Math.min(5,Math.floor(s.bond/3))+s.room.length
- sparkle(50);put('order','Delicious!　♡');put('cup','🍹');say('+'+tip+' coins　✦　Thank you!')
+ sparkle(50);put('order','Order complete');put('cup','🍹');say('+'+tip+' coins　✦　Thank you!')
  setTimeout(()=>{
  s.coins+=tip;s.n++;mix=[];locked=false
  s.recipe=Array.from({length:s.n>=4?3:2},()=>Math.floor(Math.random()*4))
- draw();say('Match the order, then cast ✧')
+ draw();say('Pick up the ingredients at the back counter.')
  if(s.n%6===0)menu(true)
  },950)
 }
@@ -190,14 +176,93 @@ function menu(done=false){
 function restart(){
  modal('Reset your café?','This clears your staff, earnings, hearts and purchases.<br><button onclick="s=fresh();put(&quot;report&quot;,&quot;New café opened!&quot;);clearCup();el(\'panel\').close()">Reset everything</button>')
 }
-function fit(){
- const box=document.querySelector('main').getBoundingClientRect()
- const ratio=box.width*720/(900*box.height)
- for(const id of ['guest','pet']){
- let a=id==='pet'?.77:1
- el(id).parentNode.setAttribute('transform','translate('+(id==='pet'?'724 375':'450 330')+') scale('+a+' '+a*ratio+')')
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
+const stations=[[74,96,'Berry'],[158,96,'Blue'],[242,96,'Honey'],[326,96,'Mint'],[200,277,'Serve'],[26,194,'Mochi']]
+let x=200,y=192,keys={},dest=null,last=0,dir=1,walking=false
+function nearest(){return stations.findIndex(([a,b])=>Math.hypot(x-a,y-b)<48)}
+function use(i=nearest()){
+ if(locked||el('panel').open)return
+ if(i<0)return say('Walk closer to a counter.')
+ if(i===5)shop('pet')
+ else if(i===4)serve()
+ else add(i)
+}
+onkeydown=e=>{
+ if(el('panel').open)return
+ let k=e.key.toLowerCase()
+ if(k==='e'&&!e.repeat){dest=null;use()}
+ if(['w','a','s','d','arrowleft','arrowright','arrowup','arrowdown'].includes(k)){
+ e.preventDefault();keys[k]=true;dest=null
  }
 }
-onresize=fit;fit()
-draw();say('Match the order, then cast ✧')
+onkeyup=e=>delete keys[e.key.toLowerCase()]
+onblur=()=>{keys={};dest=null}
+canvas.onpointerdown=e=>{
+ let r=canvas.getBoundingClientRect(),a=(e.clientX-r.left)*400/r.width,b=(e.clientY-r.top)*320/r.height
+ let i=stations.findIndex(([u,v],j)=>Math.abs(a-u)<(j===4?66:40)&&(j<4?b<123:j===4?b>248:Math.abs(b-v)<40))
+ dest=i<0?[clip(a,58,350),clip(b,126,244),i]:[clip(stations[i][0],58,350),clip(stations[i][1],126,244),i]
+}
+const clip=(v,a,b)=>Math.min(b,Math.max(a,v))
+function move(dt){
+ if(el('panel').open){keys={};dest=null;return}
+ let dx=+(keys.d||keys.arrowright||0)-(keys.a||keys.arrowleft||0),dy=+(keys.s||keys.arrowdown||0)-(keys.w||keys.arrowup||0)
+ if(dest){dx=dest[0]-x;dy=dest[1]-y}
+ let d=Math.hypot(dx,dy),step=145*dt
+ walking=d>0
+ if(dx)dir=Math.sign(dx)
+ if(dest&&d<=step){let [a,b,i]=dest;x=a;y=b;dest=null;if(i>=0)use(i)}
+ else if(d){x=clip(x+dx/d*step,58,350);y=clip(y+dy/d*step,126,244)}
+}
+const dark='#221b39',cream='#ffe5bb'
+function rect(a,b,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(a),Math.round(b),w,h)}
+function label(t,a,b,size=10,c=cream){ctx.fillStyle=c;ctx.font='bold '+size+'px monospace';ctx.textAlign='center';ctx.fillText(t,a,b)}
+function counter(a,b,w){
+ rect(a,b,w,37,dark);rect(a+2,b+3,w-4,30,'#74415b')
+ for(let j=5;j<w-6;j+=12)rect(a+j,b+18,8,13,'#98556a')
+ rect(a+1,b+1,w-2,14,'#cb806f');rect(a+1,b+1,w-2,3,cream)
+}
+function frame(now){
+ move(Math.min(.05,(now-last)/1000));last=now
+ let t=now/180,n=nearest()
+ rect(0,0,400,320,dark)
+ for(let j=0;j<13;j++)for(let i=0;i<20;i++)rect(i*20,60+j*20,20,20,(i+j)%2?'#574572':'#50406a')
+ for(let i=0;i<4;i++){
+ let a=stations[i][0]
+ rect(a-37,4,74,67,'#89609a');rect(a-34,7,68,60,'#513680')
+ for(let k=0;k<8;k++){
+ let h=10+(k*37+i*13)%29
+ rect(a-34+k*8,65-h,8,h,'#30254e')
+ rect(a-32+k*8,68-h,2,3,k%2?'#f9ab88':'#a077d9')
+ }
+ rect(a-2,6,4,61,dark);rect(a-34,30,68,3,dark)
+ rect(a,0,1,17,dark);rect(a-8,17,17,6,'#f6a273');rect(a-5,23,11,3,cream)
+ }
+ counter(17,70,366)
+ rect(85,141,230,87,'#382c55');rect(89,145,222,79,'#966085');rect(91,147,218,75,'#70436b')
+ for(let i=100;i<310;i+=20){label('◆',i,159,8,'#be7a94');label('◆',i,218,8,'#be7a94')}
+ label('V E L V E T P A W',200,188,12,'#b77995')
+ counter(116,261,168)
+ for(let i=0;i<4;i++)label(foods[i],stations[i][0],82,20)
+ label('🐈',26,195,28);label(hats[s.hat],24,173,14)
+ label(['🐱','🐰','🦊','🐻'][s.n%4],200,317,26)
+ for(let i=0;i<4;i++)label(s.crew.includes(i)?staff[i][0]:'🪴',377,135+i*42,21)
+ s.room.forEach(i=>label(rooms[i],23+i*72,286,19))
+ stations.forEach(([a,b,name],i)=>{
+ let active=i===n||dest?.[2]===i,z=i===5?b+15:b
+ rect(a-23,z-9,46,14,active?cream:dark);label(name,a,z+2,10,active?dark:cream)
+ })
+ let a=Math.round(x),b=Math.round(y),stride=walking?Math.round(3*Math.sin(t*3)):0
+ rect(a-13,b-4,26,5,'#342442')
+ for(let d of [-1,1])rect(a+d*5-3,b-9+stride*d,6,9,dark)
+ b-=Math.abs(stride)
+ rect(a-11,b-24,22,17,dark);rect(a-9,b-22,18,13,'#ffae74');rect(a-5,b-22,10,13,'#a996ee')
+ rect(a-12,b-39,24,18,dark);rect(a-9,b-34,18,11,'#ffcb97')
+ for(let d of [-1,1])rect(a+dir*2+d*4,b-32,2,4,dark)
+ rect(a-9,b-44,18,6,'#bda3ff');rect(a-13,b-40,26,5,'#8962d3')
+ if(mix.length)label('☕',a+14,b-11,13)
+ label('▼',a,b-49+Math.sin(t)*2,9,cream)
+ el('action').textContent='E · '+(stations[n]?.[2]||'Use')
+ requestAnimationFrame(frame)
+}
+draw();say('Pick up the ingredients at the back counter.');requestAnimationFrame(frame)
 </script></html>
